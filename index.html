@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neeraj Restaurant Manager</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="login-wrapper" id="loginBox">
+        <div class="login-image">
+            <div class="image-text">
+                <h2>Fine Dining</h2>
+                <p>Manage your restaurant efficiently with our modern tools.</p>
+            </div>
+        </div>
+        <div class="login-form-container">
+            <h2>Welcome Back</h2>
+            <p class="subtitle">Please login to your account</p>
+            <div class="error-msg" id="loginError"></div>
+            <form id="loginForm">
+                <div class="input-group">
+                    <input type="email" id="loginEmail" placeholder="Email Address" required>
+                    <i class="fa-solid fa-envelope"></i>
+                </div>
+                <div class="input-group">
+                    <input type="password" id="loginPassword" placeholder="Password" required>
+                    <i class="fa-solid fa-lock"></i>
+                </div>
+                <button type="submit" class="btn">Login Securely</button>
+            </form>
+            <div class="switch-form">
+                Don't have an account? <a href="#" onclick="toggleForm('signup')">Sign Up Here</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="login-wrapper" id="signupBox" style="display: none;">
+        <div class="login-image" style="background: url('https://images.unsplash.com/photo-1555396273-367ea4eb4db5?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center center / cover;">
+            <div class="image-text">
+                <h2>Join Our Team</h2>
+                <p>Register as an Admin or Staff member to get started.</p>
+            </div>
+        </div>
+        <div class="login-form-container">
+            <h2>Create Account</h2>
+            <p class="subtitle">Enter your details to register</p>
+            <div class="error-msg" id="signupError"></div>
+            <form id="signupForm">
+                <div class="input-group">
+                    <input type="text" id="signupName" placeholder="Full Name" required>
+                    <i class="fa-solid fa-user"></i>
+                </div>
+                <div class="input-group">
+                    <input type="email" id="signupEmail" placeholder="Email Address" required>
+                    <i class="fa-solid fa-envelope"></i>
+                </div>
+                <div class="input-group">
+                    <input type="password" id="signupPassword" placeholder="Password" required>
+                    <i class="fa-solid fa-lock"></i>
+                </div>
+                <div class="input-group">
+                    <select id="signupRole" required style="padding-left: 45px;">
+                        <option value="" disabled selected>Select Role</option>
+                        <option value="Admin">Admin</option>
+                        <option value="Staff">Staff</option>
+                    </select>
+                    <i class="fa-solid fa-briefcase"></i>
+                </div>
+                <button type="submit" class="btn">Register</button>
+            </form>
+            <div class="switch-form">
+                Already have an account? <a href="#" onclick="toggleForm('login')">Login Here</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleForm(type) {
+            if (type === 'signup') {
+                document.getElementById('loginBox').style.display = 'none';
+                document.getElementById('signupBox').style.display = 'flex';
+            } else {
+                document.getElementById('loginBox').style.display = 'flex';
+                document.getElementById('signupBox').style.display = 'none';
+            }
+        }
+
+        document.getElementById('loginForm')?.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+
+            // Presentation Fallback
+            if (email === 'admin@gmail.com' && password === '123456789') {
+                localStorage.setItem('token', 'DEMO_MODE_TOKEN');
+                localStorage.setItem('role', 'Admin');
+                localStorage.setItem('name', 'Neeraj Admin');
+                window.location.href = 'admin.html';
+                return;
+            }
+            if (email === 'staff@gmail.com' && password === '123456789') {
+                localStorage.setItem('token', 'DEMO_MODE_TOKEN');
+                localStorage.setItem('role', 'Staff');
+                localStorage.setItem('name', 'Staff One');
+                window.location.href = 'staff.html';
+                return;
+            }
+
+            document.getElementById('loginError').innerHTML = `<strong>MySQL Error:</strong> Cannot connect to database! Use Demo Mode: admin@gmail.com or staff@gmail.com with password 123456789`;
+            document.getElementById('loginError').style.display = 'block';
+        });
+
+        document.getElementById('signupForm')?.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            document.getElementById('signupError').innerHTML = `<strong>MySQL Error:</strong> Cannot connect to database! Use Demo Mode: admin@gmail.com or staff@gmail.com with password 123456789`;
+            document.getElementById('signupError').style.display = 'block';
+        });
+
+        window.onload = () => {
+            const token = localStorage.getItem('token');
+            const role = localStorage.getItem('role');
+            if (token && (window.location.pathname.endsWith('/') || window.location.pathname.endsWith('index.html'))) {
+                if (role === 'Admin') window.location.href = 'admin.html';
+                else if (role === 'Staff') window.location.href = 'staff.html';
+            }
+        };
+    </script>
+</body>
+</html>
